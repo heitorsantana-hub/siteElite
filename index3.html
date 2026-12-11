@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BI Planejamento 2026 Elite Bahia</title>
+<meta name="claude:search" content="Painel com gráficos de pizza, colunas e barras dos valores da planilha Planejamento 2026 Elite Bahia: resumo, receita e meta mês a mês, indústrias (toque para ver o total recebido) e clientes. Só os números da planilha, feito para celular.">
+<style>
+:root{--bg:#f5f6fa;--card:#fff;--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--acc:#2563eb;--ok:#15803d;--bad:#b91c1c;--meta:#cbd5e1}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#171a21;--ink:#e5e7eb;--muted:#9ca3af;--line:#2a2f3a;--acc:#60a5fa;--ok:#4ade80;--bad:#f87171;--meta:#475569}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+header h1{font-size:17px;margin:0;padding:12px 14px 2px}
+header .sub{color:var(--muted);font-size:12px;padding:0 14px 8px}
+nav{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 6px}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;background:none;border:0;color:var(--muted);font:inherit;padding:10px 12px;border-bottom:2px solid transparent;cursor:pointer}
+nav button.on{color:var(--ink);border-bottom-color:var(--acc);font-weight:600}
+main{max-width:1000px;margin:0 auto;padding:14px 12px 40px}
+.tab{display:none}
+.tab.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{font-size:16px;margin:0 0 2px}
+.lead{color:var(--muted);font-size:13px;margin:0 0 10px}
+.grid2{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+@media(min-width:760px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi span{color:var(--muted);font-size:12px;display:block}
+.kpi b{font-size:18px;white-space:nowrap}
+.wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600;font-size:12px}
+tfoot td{font-weight:700;border-top:2px solid var(--line)}
+.ok{color:var(--ok);font-weight:600}
+.bad{color:var(--bad);font-weight:600}
+.muted{color:var(--muted)}
+.ind-list{display:grid;gap:8px;margin-bottom:6px}
+.ind{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--ink);font:inherit;cursor:pointer}
+.ind:hover,.ind.on{border-color:var(--acc)}
+.ind b{font-size:15px}
+.ind small{display:block;color:var(--muted);font-size:12px}
+.clickable tbody tr{cursor:pointer}
+.clickable tbody tr:hover,.clickable tbody tr.on{background:rgba(127,127,127,.1)}
+input,select{font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-width:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.filters input{flex:1 1 200px}
+.filters select{flex:1 1 150px}
+.note{color:var(--muted);font-size:12px;margin-top:8px}
+.hide{display:none}
+.hb{display:grid;grid-template-columns:minmax(90px,1fr) 2fr auto;gap:8px;align-items:center;font-size:13px;padding:5px 0}
+.hb .t{background:var(--line);border-radius:6px;height:12px;overflow:hidden}
+.hb .t i{display:block;height:100%;background:var(--acc);border-radius:6px}
+.hb b{white-space:nowrap;font-weight:600}
+.hb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+svg.chart{width:100%;height:auto;display:block}
+svg.chart text{fill:var(--muted);font-size:11px;font-family:inherit}
+svg.chart .v{fill:var(--ink);font-size:10px}
+.pie{display:grid;grid-template-columns:1fr;gap:10px;align-items:center}
+@media(min-width:560px){.pie{grid-template-columns:200px 1fr}}
+.pie svg{width:200px;max-width:100%;margin:0 auto;display:block}
+.leg{list-style:none;margin:0;padding:0;font-size:13px}
+.leg li{display:grid;grid-template-columns:12px 1fr auto auto;gap:8px;align-items:center;padding:4px 0;border-bottom:1px dashed var(--line)}
+.leg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.leg span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.leg b{white-space:nowrap}
+.leg em{font-style:normal;color:var(--muted);white-space:nowrap}
+.lg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin:6px 0 0}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.kv div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kv span{color:var(--muted);font-size:12px;display:block}
+.kv b{font-size:16px;white-space:nowrap}
+.panel{margin-top:12px}
+@media(max-width:600px){#tblClientes th:nth-child(3),#tblClientes td:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>BI · Planejamento 2026 Elite Bahia</h1>
+  <div class="sub">Somente valores da planilha, como estão preenchidos</div>
+  <nav>
+    <button class="on" data-tab="resumo">Resumo</button>
+    <button data-tab="mensal">Mensal</button>
+    <button data-tab="metas">Metas</button>
+    <button data-tab="industrias">Indústrias</button>
+    <button data-tab="clientes">Clientes</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- RESUMO -->
+<div class="tab on" id="tab-resumo">
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+    <div class="card"><h2>Realizado por mês</h2><p class="lead">Linha da empresa, jan a dez. Dezembro está parcial.</p><div id="cResMes"></div></div>
+    <div class="card"><h2>Quem vendeu mais</h2><p class="lead">Participação de cada indústria no total declarado.</p><div id="cResPizza"></div></div>
+  </div>
+  <div class="card"><h2>Top 5 clientes</h2><p class="lead">Total declarado na planilha por cliente.</p><div id="cResTop5"></div></div>
+</div>
+
+<!-- MENSAL -->
+<div class="tab" id="tab-mensal">
+  <div class="card"><h2>Meta x realizado por mês</h2><p class="lead">Linha da empresa. Só há meta de março a novembro.</p><div id="cMenCol"></div></div>
+  <div class="grid2">
+    <div class="card"><h2>Participação dos meses</h2><p class="lead">Cada mês no total realizado.</p><div id="cMenPizza"></div></div>
+    <div class="card"><h2>Tabela mensal</h2><p class="lead">Valores da linha da empresa.</p>
+      <div class="wrap"><table id="tblMensal"><thead><tr><th>Mês</th><th>Meta</th><th>Realizado</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+    </div>
+  </div>
+</div>
+
+<!-- METAS -->
+<div class="tab" id="tab-metas">
+  <div class="card"><h2>Meta x realizado (empresa)</h2><p class="lead">Barras cinza são a meta, azuis o realizado.</p><div id="cMetCol"></div></div>
+  <div class="grid2">
+    <div class="card"><h2>Meses com meta</h2><p class="lead">Quantos meses bateram a meta.</p><div id="cMetPizza"></div></div>
+    <div class="card"><h2>Cory: meta x realizado</h2><p class="lead">Única indústria com meta por mês na planilha.</p><div id="cCoryCol"></div></div>
+  </div>
+  <div class="card"><h2>Tabela de metas</h2><p class="lead">Realizado ÷ meta, só nos meses com meta.</p>
+    <div class="wrap"><table id="tblMetas"><thead><tr><th>Mês</th><th>Meta</th><th>Realizado</th><th>Atingido</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</div>
+
+<!-- INDÚSTRIAS -->
+<div class="tab" id="tab-industrias">
+  <div class="grid2">
+    <div class="card"><h2>Participação por indústria</h2><p class="lead">Quem mais vendeu, no total declarado.</p><div id="cIndPizza"></div></div>
+    <div class="card"><h2>Total recebido por indústria</h2><p class="lead">Valor declarado na planilha para cada indústria.</p><div id="cIndBar"></div></div>
+  </div>
+  <div class="card"><h2>Toque em uma indústria</h2><p class="lead">Veja o total e os valores por mês.</p>
+    <div class="ind-list" id="listInd"></div>
+    <div class="panel hide" id="panelInd"></div>
+  </div>
+</div>
+
+<!-- CLIENTES -->
+<div class="tab" id="tab-clientes">
+  <div class="grid2">
+    <div class="card"><h2>Quanto cada cliente faturou</h2><p class="lead">Top 10 clientes e o restante, pelo total declarado da empresa.</p><div id="cCliPizza"></div></div>
+    <div class="card"><h2>Clientes que geraram pedido</h2><p class="lead">Clientes com algum valor de venda na planilha.</p><div id="cCliPedido"></div></div>
+  </div>
+  <div class="card"><h2>Top 10 clientes</h2><p class="lead">Total declarado na planilha.</p><div id="cCliTop10"></div></div>
+  <div class="card"><h2>Lista de clientes</h2><p class="lead">Toque em um cliente para ver os valores mês a mês.</p>
+    <div class="filters">
+      <input id="busca" type="search" placeholder="Buscar cliente">
+      <select id="fInd"><option value="">Todas as indústrias</option></select>
+    </div>
+    <div class="wrap"><table class="clickable" id="tblClientes"><thead><tr><th>Cliente</th><th>Cidade</th><th>Indústria</th><th>Total na planilha</th></tr></thead><tbody></tbody></table></div>
+    <div class="note" id="contCli"></div>
+    <div class="panel hide" id="panelCli"></div>
+  </div>
+</div>
+
+</main>
+
+<script>
+const D = {"months": ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"], "company": {"meta": [null, null, 845000.0, 937000.0, 948000.0, 759000.0, 985000.0, 797000.0, 586000.0, 1148000.0, 840000.0, null], "real": [1235314.46, 1516553.58, 2005160.03, 1731615.66, 2134872.82, 2325098.95, 2681929.81, 1998998.37, 2739415.6, 2454597.64, 1824478.97, 11194.2], "decl_meta": 7658000.0, "decl_real": 18898638.99}, "groups": [{"name": "Cory", "meta": [null, 247000.0, 845000.0, 937000.0, 948000.0, 759000.0, 985000.0, 797000.0, 586000.0, 1148000.0, 840000.0, null], "real": [null, 338000.0, 1072000.0, 1092000.0, 1209000.0, 895000.0, 1469000.0, 819000.0, 619000.0, 978000.0, 1261000.0, null], "decl_meta": 7658000.0, "decl_real": 9752000.0}, {"name": "Triângulo", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [445490.36, 30622.68, 902941.06, 340373.37, 27207.7, 576727.14, 310571.98, 372208.6, 39303.6, 676533.03, 67096.38, 11194.2], "decl_meta": null, "decl_real": 3698918.12}, {"name": "Stella d'Oro", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [624668.23, 1018356.62, null, null, 491277.97, 129404.6, 132677.3, 169431.74, 2032109.98, 570137.53, null, null], "decl_meta": null, "decl_real": 1492948.95}, {"name": "Docile", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [165155.87, 112127.48, 30218.97, 267967.29, 121042.05, 109769.17, 431680.29, 2519.35, 49002.02, 57328.19, 68292.02, null], "decl_meta": null, "decl_real": 1387953.76}, {"name": "Nutriex", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, 17446.8, null, 31275.0, 16034.4, 13656.6, null, null, null, null, null, null], "decl_meta": null, "decl_real": 78412.8}, {"name": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, 270310.7, 600541.44, 338000.24, 635838.68, null, 172598.89, 428090.57, null], "decl_meta": null, "decl_real": 2488405.36}], "clients": [{"name": "VITÓRIA ATACADISTA", "city": "Juazeiro", "group": "Cory", "meta": [null, 120000.0, 227000.0, 227000.0, 230000.0, 241000.0, 263000.0, 267000.0, null, 253000.0, 238000.0, null], "real": [null, 113000.0, 250000.0, 305000.0, 301000.0, 249000.0, 278000.0, 273000.0, null, 269000.0, 245000.0, null], "decl_meta": 2066000.0, "decl_real": 2283000.0}, {"name": "ESQUINA EMBALAGENS", "city": "Salvador", "group": "Cory", "meta": [null, 10000.0, 123000.0, 148000.0, 143000.0, null, 170000.0, null, 192000.0, 179000.0, 143000.0, null], "real": [null, 37000.0, 177000.0, 4000.0, 208000.0, null, 475000.0, null, 17000.0, null, 196000.0, null], "decl_meta": 1108000.0, "decl_real": 1114000.0}, {"name": "MATEUS", "city": "Feira Santana", "group": "Cory", "meta": [null, null, null, 101000.0, 98000.0, null, null, null, null, 109000.0, 102000.0, null], "real": [null, null, null, 175000.0, 108000.0, null, null, null, null, null, 211000.0, null], "decl_meta": null, "decl_real": 494000.0}, {"name": "BOMBONIERES MASCARENHAS", "city": "Feira Santana", "group": "Cory", "meta": [null, 9000.0, 14000.0, 15000.0, null, 16000.0, 17000.0, 17000.0, 18000.0, 18000.0, 14000.0, null], "real": [null, 10000.0, 12000.0, 22000.0, null, 25000.0, 10000.0, 9000.0, 27000.0, null, 35000.0, null], "decl_meta": 138000.0, "decl_real": 150000.0}, {"name": "SOLUÇÃO DISTRIBUIDOR", "city": "Feira Santana", "group": "Cory", "meta": [null, 35000.0, 126000.0, 122000.0, 115000.0, 118000.0, 130000.0, null, 142000.0, 121000.0, null, null], "real": [null, 42000.0, 202000.0, 82000.0, 145000.0, 141000.0, 135000.0, null, 182000.0, 135000.0, null, null], "decl_meta": 909000.0, "decl_real": 1064000.0}, {"name": "VERDES MARES", "city": "Santo Antonio", "group": "Cory", "meta": [null, 18000.0, 37000.0, 37000.0, 36000.0, 38000.0, 41000.0, 41000.0, 44000.0, 39000.0, 37000.0, null], "real": [null, 12000.0, 38000.0, 119000.0, 88000.0, 105000.0, 167000.0, 65000.0, 227000.0, 129000.0, 183000.0, null], "decl_meta": 368000.0, "decl_real": 1133000.0}, {"name": "JC DISTRIBUIÇÃO", "city": "Feira Santana", "group": "Cory", "meta": [null, 48000.0, 270000.0, 227000.0, 267000.0, 283000.0, 292000.0, 285000.0, null, 267000.0, 262000.0, null], "real": [null, 111000.0, 359000.0, 292000.0, 310000.0, 284000.0, 302000.0, 139000.0, null, 270000.0, 370000.0, null], "decl_meta": 2201000.0, "decl_real": 2437000.0}, {"name": "ESTRELA DISTRIBUIÇÃO", "city": "Feira Santana", "group": "Cory", "meta": [null, null, null, null, null, null, null, null, null, 17000.0, null, null], "real": [null, null, null, null, null, null, null, null, null, null, null, null], "decl_meta": 17000.0, "decl_real": null}, {"name": "GRUPO MATEUS", "city": "Salvador", "group": "Cory", "meta": [null, null, null, null, null, null, null, 115000.0, 126000.0, null, null, null], "real": [null, null, null, null, null, null, null, 219000.0, 71000.0, null, null, null], "decl_meta": 241000.0, "decl_real": 290000.0}, {"name": "LDC/VIA LACTEA", "city": "Feira Santana", "group": "Cory", "meta": [null, null, 17000.0, 18000.0, 18000.0, 19000.0, 20000.0, 20000.0, 21000.0, 21000.0, null, null], "real": [null, null, 6000.0, 29000.0, 7000.0, 29000.0, 28000.0, 9000.0, 25000.0, 31000.0, null, null], "decl_meta": 154000.0, "decl_real": 164000.0}, {"name": "CENTRAL COML DE VARIEDADES", "city": "Santo Estevão", "group": "Cory", "meta": [null, null, null, 10000.0, 10000.0, 11000.0, 11000.0, 12000.0, null, null, 10000.0, null], "real": [null, null, null, 15000.0, 20000.0, 2000.0, 18000.0, 23000.0, null, null, 7000.0, null], "decl_meta": 64000.0, "decl_real": 85000.0}, {"name": "OUTROS", "city": "Feira Santana", "group": "Cory", "meta": [null, null, null, null, null, null, null, null, null, 84000.0, null, null], "real": [null, null, null, null, 8000.0, 30000.0, null, 9000.0, 8000.0, 33000.0, null, null], "decl_meta": 84000.0, "decl_real": 88000.0}, {"name": "MIX CONCORDIA", "city": "Dias Davila", "group": "Cory", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, null, null, 6000.0, null, null, null, null], "decl_meta": null, "decl_real": 6000.0}, {"name": "DIST. NORTE/CESTA DO POVO/SUPER ZERO", "city": "Dias Davila", "group": "Cory", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, 21000.0, null, 13000.0, null, 15000.0, 13000.0, 18000.0, null, null], "decl_meta": null, "decl_real": 80000.0}, {"name": "MARIO AUGUSTO", "city": "Água Fria", "group": "Cory", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, 3000.0, null, null, null, 4000.0, null, null, null], "decl_meta": null, "decl_real": 7000.0}, {"name": "ARMANZÉM CEARENSE", "city": "Feira Santana", "group": "Cory", "meta": [null, 7000.0, 31000.0, 32000.0, 31000.0, 33000.0, 35000.0, 34000.0, 37000.0, 34000.0, 34000.0, null], "real": [null, 13000.0, 28000.0, 28000.0, 11000.0, 17000.0, 36000.0, 16000.0, 28000.0, 49000.0, 14000.0, null], "decl_meta": 308000.0, "decl_real": 240000.0}, {"name": "ATACADAO DOS DOCES", "city": "Campo Limpo", "group": "Cory", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, null, 4000.0, null, null, 10000.0, null, null], "decl_meta": null, "decl_real": 14000.0}, {"name": "NEO DISTRIBUIDORA", "city": "Não informada", "group": "Cory", "meta": [null, null, null, null, null, null, 6000.0, 6000.0, 6000.0, 6000.0, null, null], "real": [null, null, null, null, null, null, 16000.0, 4000.0, 17000.0, null, null, null], "decl_meta": null, "decl_real": 37000.0}, {"name": "ZAQUEL OLIVEIRA", "city": "Não informada", "group": "Cory", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, null, null, 32000.0, null, 34000.0, null, null], "decl_meta": null, "decl_real": 66000.0}, {"name": "MACAM/SALVADOR ATACADISTA", "city": "Salvador", "group": "Triângulo", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [186446.4, null, 466608.6, null, null, null, null, 219261.0, null, 187908.35, null, null], "decl_meta": null, "decl_real": 1060224.35}, {"name": "ARCO VERDE ATACADISTA", "city": "Salvador", "group": "Triângulo", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [136022.37, null, 235930.2, null, null, 125104.5, 203523.9, null, null, 115434.6, null, null], "decl_meta": null, "decl_real": 816015.57}, {"name": "REIS ATACADO", "city": "Salvador", "group": "Triângulo", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [5092.3, null, 13056.8, null, null, null, null, null, null, 11303.2, null, null], "decl_meta": null, "decl_real": 29452.3}, {"name": "JC DISTRIBUIÇÃO", "city": "Salvador", "group": "Triângulo", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, 75945.5, null, 112976.9, null, null, null, null, null, null], "decl_meta": null, "decl_real": 188922.4}, {"name": "VIENA DISTRIBUIDOR", "city": "Salvador", "group": "Triângulo", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [11125.0, null, 12131.4, 9709.2, null, null, 41864.7, null, 20911.6, 25017.49, null, null], "decl_meta": null, "decl_real": 120759.39}, {"name": "CENTRO SUL", "city": "Salvador", "group": "Triângulo", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, 45081.98, null, null, 86239.41, null, 112772.7, null, 79603.83, 25936.88, null], "decl_meta": null, "decl_real": 349634.8}, {"name": "ALS DIST. SORVETERIAS", "city": "Salvador", "group": "Triângulo", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [6030.37, 7112.68, 7530.23, null, 6166.9, null, null, 6968.8, null, null, null, null], "decl_meta": null, "decl_real": 33808.98}, {"name": "VIAMIX", "city": "Salvador", "group": "Triângulo", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [48206.2, null, 42320.32, null, null, 80809.25, null, null, null, 61270.81, null, null], "decl_meta": null, "decl_real": 232606.58}, {"name": "PRIMER", "city": "Salvador", "group": "Triângulo", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [4938.72, null, 3984.48, null, null, null, 4035.48, null, null, null, null, null], "decl_meta": null, "decl_real": 12958.68}, {"name": "CENTRAL EMBALAGENS", "city": "Santo Estevão", "group": "Triângulo", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [5158.75, null, null, 2397.6, 4762.8, 7092.48, null, null, null, null, null, null], "decl_meta": null, "decl_real": 19411.63}, {"name": "EFETIVA", "city": "Não informada", "group": "Triângulo", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, 10971.0, null, null, null, null, null, null, 11194.2], "decl_meta": null, "decl_real": 22165.2}, {"name": "SOST DISTRIBUIDOR", "city": "Lauro De Freitas", "group": "Triângulo", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, 7200.0, null, null, null, null, null, null, null, 10368.0, null, null], "decl_meta": null, "decl_real": 17568.0}, {"name": "MACRO REAL ATACADO", "city": "Salvador", "group": "Triângulo", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, 16310.0, null, null, null, null, null, null, null, null, null, null], "decl_meta": null, "decl_real": 16310.0}, {"name": "HIPER UNIMAR", "city": "Camaçari", "group": "Triângulo", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, null, 56497.95, null, null, null, null, null], "decl_meta": null, "decl_real": 56497.95}, {"name": "AJ", "city": "Salvador", "group": "Triângulo", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, 76297.05, null, 5307.0, null, null, null, null, null, null, null], "decl_meta": null, "decl_real": 81604.05}, {"name": "CEREALISTA UNIVERSAL", "city": "Salvador", "group": "Triângulo", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, 59344.6, null, null, null, null, null, null, null, null], "decl_meta": null, "decl_real": 59344.6}, {"name": "NOVA MANAH", "city": "Não informada", "group": "Triângulo", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, null, 4649.95, null, null, 3944.43, null, null], "decl_meta": null, "decl_real": 8594.38}, {"name": "BOM GOSTO", "city": "Não informada", "group": "Triângulo", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, null, null, null, 18392.0, null, null, null], "decl_meta": null, "decl_real": 18392.0}, {"name": "MAM DISTRIBUIDORA", "city": "Não informada", "group": "Triângulo", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, null, null, 33206.1, null, null, 41159.5, null], "decl_meta": null, "decl_real": 74365.6}, {"name": "ASSAÍ/SENDAS", "city": "Salvador", "group": "Stella d'Oro", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [26664.6, 414601.6, 352614.09, 595274.3, 491277.97, 64702.3, 59856.6, 73293.14, 2021345.8, 538968.72, 577469.52, 175736.35], "decl_meta": null, "decl_real": 5391804.99}, {"name": "MATEUS", "city": "Salvador", "group": "Stella d'Oro", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [552157.32, 566024.64, null, null, null, 64702.3, 59856.6, 73293.14, null, 31168.81, null, null], "decl_meta": null, "decl_real": 1347202.81}, {"name": "EFETIVA", "city": "Não informada", "group": "Stella d'Oro", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [25524.92, null, 13824.99, null, null, null, null, null, 6949.7, null, 10975.52, null], "decl_meta": null, "decl_real": 57275.13}, {"name": "VIENA DISTRIBUIDOR", "city": "Salvador", "group": "Stella d'Oro", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [8615.94, 6990.5, null, null, null, null, 12964.1, null, null, null, null, null], "decl_meta": null, "decl_real": 28570.54}, {"name": "ESQUINA EMBALAGENS", "city": "Dias Davila", "group": "Docile", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, 93711.36, 30218.97, 118353.33, 9299.36, null, 376065.17, null, null, null, null, null], "decl_meta": null, "decl_real": 627648.18}, {"name": "JC DISTRIBUIÇÃO", "city": "Não informada", "group": "Docile", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [113944.22, null, null, 132079.77, 57113.99, 73300.65, null, null, 40403.01, null, 62303.95, null], "decl_meta": null, "decl_real": 479145.59}, {"name": "MACAM", "city": "Salvador", "group": "Docile", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [46039.05, null, null, null, 54628.69, null, null, null, null, 36389.51, null, null], "decl_meta": null, "decl_real": 137057.25}, {"name": "PATRICIA OLIVEIRA", "city": "Salvador", "group": "Docile", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [5172.6, null, null, null, null, null, null, 2519.35, null, 3016.6, null, null], "decl_meta": null, "decl_real": 10708.56}, {"name": "UNIMAR", "city": "Não informada", "group": "Docile", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, null, 27148.95, null, null, null, null, null], "decl_meta": null, "decl_real": null}, {"name": "OUTROS", "city": "Não informada", "group": "Docile", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, null, 8284.79, null, 8599.01, 17922.08, 5988.07, null], "decl_meta": null, "decl_real": 40793.95}, {"name": "CENTRO SUL", "city": "Salvador", "group": "Nutriex", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, 17446.8, null, null, null, 3928.8, null, null, null, null, null, null], "decl_meta": null, "decl_real": 21375.6}, {"name": "SALVADOR ATACADISTA", "city": "Salvador", "group": "Nutriex", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, 16034.4, null, null, null, null, null, null, null], "decl_meta": null, "decl_real": 16034.4}, {"name": "ATACADAO DOS DOCES", "city": "Salvador", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, 6588.05, null, null, null, null, null, null, null, null], "decl_meta": null, "decl_real": 6588.05}, {"name": "MALLIBU ACAI E CAFÉ", "city": "Salvador", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, 4787.07, null, null, null, null, null, null, null, null], "decl_meta": null, "decl_real": 4787.07}, {"name": "DOCES MUSSUGUNGA", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, 20649.66, null, null, 12422.76, null, null, 8642.92, 9643.12, null], "decl_meta": null, "decl_real": 51358.46}, {"name": "PABLO NAMOR", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, 11000.06, null, 19896.09, null, null, null, 15942.32, null, null], "decl_meta": null, "decl_real": 46838.47}, {"name": "BOMBONIERE FLOR DO L", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, 3828.03, null, null, null, null, 3875.24, null, null], "decl_meta": null, "decl_real": 7703.27}, {"name": "NORDESTAO", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, 3208.63, null, null, null, null, null, null, null], "decl_meta": null, "decl_real": 3208.63}, {"name": "JPR FESTAS", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, 14475.46, null, null, null, null, null, 25150.2, null], "decl_meta": null, "decl_real": 39625.66}, {"name": "KARAMELLO", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, 19126.85, null, null, 20868.6, null, null, 32307.36, null], "decl_meta": null, "decl_real": 72302.81}, {"name": "MUNDO DO SABOR", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, 49431.68, 107761.01, 107873.49, null, null, null, 69725.59, null], "decl_meta": null, "decl_real": 334791.77}, {"name": "ACAI FRUIT SHOW", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, 8010.35, null, null, null, null, 6031.34, null, null], "decl_meta": null, "decl_real": 14041.69}, {"name": "ACAI NO KILO PARIPE", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, 5186.18, null, null, 5324.47, null, 8223.46, 9643.12, null], "decl_meta": null, "decl_real": 28377.23}, {"name": "SO FESTA", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, 8794.94, null, null, null, null, null, 8554.04, null], "decl_meta": null, "decl_real": 17348.98}, {"name": "NATALINO", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, 19996.8, null, null, null, null, null, null, null], "decl_meta": null, "decl_real": 19996.8}, {"name": "D' EL REI", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, 2939.36, null, 2594.56, null, null, 5348.27, 10680.98, null], "decl_meta": null, "decl_real": 21563.17}, {"name": "NATURAL GURT", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, 25996.98, 25150.2, null, 25150.2, null, null, 25150.26, null], "decl_meta": null, "decl_real": 101447.64}, {"name": "EMBALA TUDO", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, 7778.61, null, 7629.68, null, null, 9073.7, null, null], "decl_meta": null, "decl_real": 24481.99}, {"name": "ATACADAO SOUZA", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, 11429.14, null, null, 17019.49, null, null, null, null], "decl_meta": null, "decl_real": 28448.63}, {"name": "SUPER ZERO", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, 17846.88, 17846.88, null, null, null, null, null, null], "decl_meta": null, "decl_real": 35693.76}, {"name": "MARILIVIA", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, 2681.41, null, null, null, 4618.27, null, null], "decl_meta": null, "decl_real": 7299.68}, {"name": "CASA DAS EMBALAGENS", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, 4345.52, null, null, null, 6458.42, null, null], "decl_meta": null, "decl_real": 10803.94}, {"name": "MANIA DE FESTA", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, 61779.18, null, null, null, null, null, null], "decl_meta": null, "decl_real": 61779.18}, {"name": "ESQUINA EMBALAGENS", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, 227221.22, null, null, null, null, 128935.31, null], "decl_meta": null, "decl_real": 356156.53}, {"name": "FERNANDES EMBALAGENS", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, 10342.7, null, null, null, null, 8889.86, null], "decl_meta": null, "decl_real": 19232.56}, {"name": "VILAC", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, 10300.85, null, null, null, 11259.12, null, null], "decl_meta": null, "decl_real": 21559.97}, {"name": "QUEU DISTRIBUIDORA", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, 19721.77, null, null, null, null, null, null], "decl_meta": null, "decl_real": 19721.77}, {"name": "MASCARENHAS COMERCIO", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, 18712.92, 7059.75, null, null, null, null, null], "decl_meta": null, "decl_real": 25772.67}, {"name": "DE PRIMEIRA ATACADO", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, 30474.96, null, null, null, null, 23589.44, null], "decl_meta": null, "decl_real": 54064.4}, {"name": "CMC", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, 3247.55, null, null, null, null, null, null], "decl_meta": null, "decl_real": 3247.55}, {"name": "ELLO FOOD", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, 22167.68, 27787.4, null, null, 22610.65, null, null], "decl_meta": null, "decl_real": 72565.73}, {"name": "TOP FESTA", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, 15215.64, null, null, null, null, null, null], "decl_meta": null, "decl_real": 15215.64}, {"name": "FESTA E CONFEITARIA", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, 3675.86, null, null, null, 12345.49, null, null], "decl_meta": null, "decl_real": 16021.35}, {"name": "CABEL", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, null, 5772.17, null, null, null, null, null], "decl_meta": null, "decl_real": 5772.17}, {"name": "DISTRIBUIDORA SANTOS", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, null, 7217.4, null, null, null, null, null], "decl_meta": null, "decl_real": 7217.4}, {"name": "AKI FESTAS", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, null, 5551.65, null, null, null, null, null], "decl_meta": null, "decl_real": 5551.65}, {"name": "BAZAR DO VALTER", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, null, 4498.59, null, null, null, null, null], "decl_meta": null, "decl_real": 4498.59}, {"name": "J J RIOS LTDA", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, null, 15143.6, null, null, 5668.54, 23589.44, null], "decl_meta": null, "decl_real": 44401.58}, {"name": "BOMBONIERE CR", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, null, 9262.47, null, null, 7423.94, null, null], "decl_meta": null, "decl_real": 16686.41}, {"name": "NOBRE EMBALAGENS", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, null, 5781.97, null, null, null, null, null], "decl_meta": null, "decl_real": 5781.97}, {"name": "JOAO E MARIA FESTAS", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, null, 4953.68, null, null, null, null, null], "decl_meta": null, "decl_real": 4953.68}, {"name": "SORVETES ZIMO", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, null, 2635.85, null, null, null, null, null], "decl_meta": null, "decl_real": 2635.85}, {"name": "MALLIBU ACAI E CAFE", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, null, 6228.4, null, null, 7756.7, 4513.35, null], "decl_meta": null, "decl_real": 18498.45}, {"name": "PURPLE HOUSE ACAI", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, null, 3352.59, null, null, null, null, null], "decl_meta": null, "decl_real": 3352.59}, {"name": "GRANMIX EMBALAGENS L", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, null, 2880.41, null, null, 5440.6, null, null], "decl_meta": null, "decl_real": 8321.01}, {"name": "MARIA", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, null, 6321.93, null, null, 3385.03, null, null], "decl_meta": null, "decl_real": 9706.96}, {"name": "COMERCIO DE DOCES E", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, null, 40518.47, null, null, 14287.7, null, null], "decl_meta": null, "decl_real": 54806.17}, {"name": "BOMBONIERE IRMAOS SA", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, null, 5295.79, null, null, null, null, null], "decl_meta": null, "decl_real": 5295.79}, {"name": "TAO BOM FEST", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, null, null, 12482.17, null, null, null, null], "decl_meta": null, "decl_real": 12482.17}, {"name": "CRIS FESTAS E EMBALA", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, null, null, 8594.13, null, null, null, null], "decl_meta": null, "decl_real": 8594.13}, {"name": "LOJAS AMENDOIM", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, null, null, 543468.3, null, null, null, null], "decl_meta": null, "decl_real": 543468.3}, {"name": "FEITO SORVETEIRO", "city": "Não informada", "group": "Jazam", "meta": [null, null, null, null, null, null, null, null, null, null, null, null], "real": [null, null, null, null, null, null, null, 2931.32, null, 3617.58, null, null], "decl_meta": null, "decl_real": 6548.9}]};
+const M = D.months;
+const PAL = ["#2563eb","#f97316","#16a34a","#9333ea","#dc2626","#0891b2","#ca8a04","#db2777","#64748b","#84cc16"];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sum = a => a.reduce((s,x)=>s+(x||0),0);
+const brl = v => (v==null||!isFinite(v)) ? "—" : v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const mi  = v => (v==null) ? "—" : "R$ " + (v/1e6).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}) + " mi";
+const short = v => v==null ? "" : (Math.abs(v)>=1e6 ? (v/1e6).toLocaleString("pt-BR",{maximumFractionDigits:2})+" mi" : (v/1e3).toLocaleString("pt-BR",{maximumFractionDigits:0})+" mil");
+const pct = v => (v==null||!isFinite(v)) ? "—" : (v*100).toLocaleString("pt-BR",{maximumFractionDigits:1}) + "%";
+const C = D.company;
+const G = D.groups;
+const CL = D.clients;
+const dm = (k) => M[k] + (k===11 ? " (parcial)" : "");
+
+/* ---------- SVG helpers ---------- */
+function pieSVG(items, fmt){
+  const pos = items.filter(i=>i.value>0);
+  const total = sum(pos.map(i=>i.value));
+  if (!total) return '<p class="muted">Sem valores para mostrar.</p>';
+  const cx=100, cy=100, r=96;
+  let a0 = -Math.PI/2, s = `<svg class="chart" viewBox="0 0 200 200" role="img">`;
+  pos.forEach(it=>{
+    const f = it.value/total;
+    if (f>0.9999){ s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${it.color}"><title>${esc(it.label)}: ${fmt(it.value)}</title></circle>`; return; }
+    const a1 = a0 + f*2*Math.PI;
+    const x0=cx+r*Math.cos(a0), y0=cy+r*Math.sin(a0), x1=cx+r*Math.cos(a1), y1=cy+r*Math.sin(a1);
+    s += `<path d="M${cx} ${cy} L${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 ${f>0.5?1:0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z" fill="${it.color}" stroke="#ffffff" stroke-width="1.5"><title>${esc(it.label)}: ${fmt(it.value)} (${pct(f)})</title></path>`;
+    a0 = a1;
+  });
+  s += `</svg>`;
+  const leg = pos.map(it=>`<li><i style="background:${it.color}"></i><span title="${esc(it.label)}">${esc(it.label)}</span><b>${fmt(it.value)}</b><em>${pct(it.value/total)}</em></li>`).join("");
+  return `<div class="pie">${s}<ul class="leg">${leg}</ul></div>`;
+}
+function colSVG(labels, series, fmt){
+  const W=640,H=270,pl=64,pb=30,pt=16,pr=8;
+  const all = series.flatMap(s=>s.values).filter(v=>v!=null);
+  const top = Math.max(...all, 1) * 1.12;
+  const bw = (W-pl-pr)/labels.length, gw = bw*0.78, n = series.length, sw = gw/n;
+  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">`;
+  for (let t=0;t<=4;t++){
+    const v = top*t/4, y = pt+(H-pt-pb)*(1-t/4);
+    s += `<line x1="${pl}" x2="${W-pr}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="currentColor" opacity=".12"/>`;
+    s += `<text x="${pl-6}" y="${(y+4).toFixed(1)}" text-anchor="end">${short(v)}</text>`;
+  }
+  labels.forEach((lab,k)=>{
+    const x0 = pl + k*bw + (bw-gw)/2;
+    series.forEach((ser,si)=>{
+      const v = ser.values[k]; if (v==null) return;
+      const h = (H-pt-pb)*v/top, x = x0 + si*sw, y = H-pb-h;
+      s += `<rect x="${(x+1).toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(sw-2,2).toFixed(1)}" height="${Math.max(h,0).toFixed(1)}" rx="3" fill="${ser.color}"><title>${esc(lab)} · ${esc(ser.name)}: ${fmt(v)}</title></rect>`;
+      if (n===1 && v) s += `<text class="v" x="${(x+sw/2).toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle">${short(v)}</text>`;
+    });
+    s += `<text x="${(pl+k*bw+bw/2).toFixed(1)}" y="${H-10}" text-anchor="middle">${esc(lab)}</text>`;
+  });
+  s += `</svg>`;
+  const lg = n>1 ? `<div class="lg">${series.map(x=>`<span><i style="background:${x.color}"></i>${esc(x.name)}</span>`).join("")}</div>` : "";
+  return s + lg;
+}
+function hbarSVG(items, fmt){
+  const max = Math.max(...items.map(i=>i.value||0), 1);
+  return items.map(it=>`<div class="hb"><span title="${esc(it.label)}">${esc(it.label)}</span><div class="t"><i style="width:${((it.value||0)/max*100).toFixed(1)}%"></i></div><b>${it.value==null?"—":fmt(it.value)}</b></div>`).join("");
+}
+
+/* ---------- resumo ---------- */
+$("#kpis").innerHTML = [
+  ["Realizado (total da planilha)", mi(C.decl_real)],
+  ["Meta (total da planilha)", mi(C.decl_meta)],
+  ["Indústrias", G.length],
+  ["Clientes na planilha", CL.length]
+].map(([a,b])=>`<div class="kpi"><span>${a}</span><b>${b}</b></div>`).join("");
+$("#cResMes").innerHTML = colSVG(M.map((m,k)=>k===11?"Dez*":m), [{name:"Realizado", color:PAL[0], values:C.real.map(x=>x||0)}], brl);
+$("#cResPizza").innerHTML = pieSVG(G.map((g,i)=>({label:g.name, value:g.decl_real||0, color:PAL[i%PAL.length]})), brl);
+const top5 = CL.filter(c=>c.decl_real).sort((a,b)=>b.decl_real-a.decl_real).slice(0,5);
+$("#cResTop5").innerHTML = hbarSVG(top5.map(c=>({label:c.name, value:c.decl_real})), mi);
+
+/* ---------- mensal ---------- */
+$("#cMenCol").innerHTML = colSVG(M.map((m,k)=>k===11?"Dez*":m), [
+  {name:"Meta", color:"#94a3b8", values:C.meta},
+  {name:"Realizado", color:PAL[0], values:C.real}
+], brl);
+$("#cMenPizza").innerHTML = pieSVG(M.map((m,k)=>({label:M[k], value:C.real[k]||0, color:PAL[k%PAL.length]})), brl);
+$("#tblMensal tbody").innerHTML = M.map((m,k)=>`<tr><td>${dm(k)}</td><td>${brl(C.meta[k])}</td><td>${brl(C.real[k])}</td></tr>`).join("");
+$("#tblMensal tfoot").innerHTML = `<tr><td>Total</td><td>${brl(C.decl_meta)}</td><td>${brl(C.decl_real)}</td></tr>`;
+
+/* ---------- metas ---------- */
+$("#cMetCol").innerHTML = colSVG(M.map((m,k)=>k===11?"Dez*":m), [
+  {name:"Meta", color:"#94a3b8", values:C.meta},
+  {name:"Realizado", color:PAL[0], values:C.real}
+], brl);
+const withMeta = C.meta.map((m,k)=>({m,k})).filter(x=>x.m!=null);
+const hit = withMeta.filter(x=>(C.real[x.k]||0)>=x.m).length;
+$("#cMetPizza").innerHTML = pieSVG([
+  {label:"Meta batida", value:hit, color:"#16a34a"},
+  {label:"Meta não batida", value:withMeta.length-hit, color:"#dc2626"}
+], v=>v+(v===1?" mês":" meses"));
+const Cory = G.find(g=>g.name==="Cory");
+$("#cCoryCol").innerHTML = colSVG(M.map((m,k)=>k===11?"Dez*":m), [
+  {name:"Meta", color:"#94a3b8", values:Cory.meta},
+  {name:"Realizado", color:PAL[2], values:Cory.real}
+], brl);
+$("#tblMetas tbody").innerHTML = M.map((m,k)=>{
+  const mv=C.meta[k], rv=C.real[k];
+  const at = (mv && rv!=null) ? rv/mv : null;
+  return `<tr><td>${dm(k)}</td><td>${brl(mv)}</td><td>${brl(rv)}</td><td class="${at==null?"muted":at>=1?"ok":"bad"}">${pct(at)}</td></tr>`;
+}).join("");
+
+/* ---------- indústrias ---------- */
+$("#cIndPizza").innerHTML = pieSVG(G.map((g,i)=>({label:g.name, value:g.decl_real||0, color:PAL[i%PAL.length]})), brl);
+$("#cIndBar").innerHTML = hbarSVG(G.map(g=>({label:g.name, value:g.decl_real||0})), mi);
+$("#listInd").innerHTML = G.map((g,i)=>`
+  <button class="ind" data-i="${i}">
+    <span>${esc(g.name)}<small>${g.decl_meta!=null?"Meta "+mi(g.decl_meta):"Sem meta na planilha"}</small></span>
+    <b>${mi(g.decl_real)}</b>
+  </button>`).join("");
+function showInd(i){
+  const g = G[i];
+  document.querySelectorAll(".ind").forEach(b=>b.classList.toggle("on", +b.dataset.i===i));
+  const hasMeta = g.meta.some(x=>x!=null);
+  $("#panelInd").innerHTML = `
+    <h2>${esc(g.name)}</h2>
+    <div class="kv"><div><span>Recebeu (total da planilha)</span><b>${brl(g.decl_real)}</b></div><div><span>Meta (total da planilha)</span><b>${brl(g.decl_meta)}</b></div></div>
+    ${colSVG(M.map((m,k)=>k===11?"Dez*":m), hasMeta ? [{name:"Meta", color:"#94a3b8", values:g.meta},{name:"Realizado", color:PAL[0], values:g.real}] : [{name:"Realizado", color:PAL[0], values:g.real}], brl)}
+    <div class="wrap" style="margin-top:10px"><table><thead><tr><th>Mês</th><th>Meta</th><th>Realizado</th></tr></thead>
+      <tbody>${M.map((m,k)=>`<tr><td>${dm(k)}</td><td>${brl(g.meta[k])}</td><td>${brl(g.real[k])}</td></tr>`).join("")}</tbody></table></div>`;
+  $("#panelInd").classList.remove("hide");
+}
+document.querySelectorAll(".ind").forEach(b=>b.addEventListener("click",()=>{
+  showInd(+b.dataset.i);
+  $("#panelInd").scrollIntoView({behavior:"smooth",block:"start"});
+}));
+
+/* ---------- clientes ---------- */
+const totalEmpresa = C.decl_real || 0;
+const ranked = CL.filter(c=>c.decl_real).sort((a,b)=>b.decl_real-a.decl_real);
+const top10 = ranked.slice(0,10);
+const outros = Math.max(totalEmpresa - sum(top10.map(c=>c.decl_real)), 0);
+$("#cCliPizza").innerHTML = pieSVG([
+  ...top10.map((c,i)=>({label:c.name, value:c.decl_real, color:PAL[i%PAL.length]})),
+  {label:"Demais clientes", value:outros, color:"#94a3b8"}
+], brl);
+const gerou = CL.filter(c => (c.decl_real||0)>0 || c.real.some(x=>(x||0)>0)).length;
+$("#cCliPedido").innerHTML = pieSVG([
+  {label:"Geraram pedido", value:gerou, color:"#16a34a"},
+  {label:"Sem pedido", value:CL.length-gerou, color:"#94a3b8"}
+], v=>v+(v===1?" cliente":" clientes"));
+$("#cCliTop10").innerHTML = hbarSVG(top10.map(c=>({label:c.name, value:c.decl_real})), brl);
+
+const indSel = $("#fInd");
+[...new Set(CL.map(c=>c.group))].sort((a,b)=>a.localeCompare(b,"pt-BR")).forEach(g=>indSel.insertAdjacentHTML("beforeend",`<option value="${esc(g)}">${esc(g)}</option>`));
+function renderCli(){
+  const q=$("#busca").value.trim().toLowerCase(), g=indSel.value;
+  const rows = CL.map((c,i)=>({c,i})).filter(({c})=>(!q||c.name.toLowerCase().includes(q))&&(!g||c.group===g));
+  rows.sort((a,b)=>a.c.name.localeCompare(b.c.name,"pt-BR"));
+  $("#tblClientes tbody").innerHTML = rows.map(({c,i})=>`<tr data-i="${i}"><td>${esc(c.name)}</td><td>${esc(c.city)}</td><td>${esc(c.group)}</td><td>${c.decl_real==null?"—":brl(c.decl_real)}</td></tr>`).join("")
+    || `<tr><td colspan="4" class="muted">Nenhum cliente encontrado.</td></tr>`;
+  $("#contCli").textContent = rows.length + " de " + CL.length + " clientes";
+}
+["#busca","#fInd"].forEach(id=>$(id).addEventListener(id==="#busca"?"input":"change",renderCli));
+renderCli();
+$("#tblClientes tbody").addEventListener("click",e=>{
+  const tr=e.target.closest("tr[data-i]"); if(!tr) return;
+  const c = CL[+tr.dataset.i];
+  document.querySelectorAll("#tblClientes tbody tr").forEach(x=>x.classList.toggle("on", x===tr));
+  const hasMeta = c.meta.some(x=>x!=null);
+  $("#panelCli").innerHTML = `
+    <h2>${esc(c.name)}</h2>
+    <p class="lead">${esc(c.city)} · ${esc(c.group)}</p>
+    <div class="kv"><div><span>Total na planilha</span><b>${brl(c.decl_real)}</b></div><div><span>Meta na planilha</span><b>${brl(c.decl_meta)}</b></div></div>
+    ${colSVG(M.map((m,k)=>k===11?"Dez*":m), hasMeta ? [{name:"Meta", color:"#94a3b8", values:c.meta},{name:"Realizado", color:PAL[0], values:c.real}] : [{name:"Realizado", color:PAL[0], values:c.real}], brl)}
+    <div class="wrap" style="margin-top:10px"><table><thead><tr><th>Mês</th><th>Meta</th><th>Realizado</th></tr></thead>
+      <tbody>${M.map((m,k)=>`<tr><td>${dm(k)}</td><td>${brl(c.meta[k])}</td><td>${brl(c.real[k])}</td></tr>`).join("")}</tbody></table></div>`;
+  $("#panelCli").classList.remove("hide");
+  $("#panelCli").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+/* ---------- abas ---------- */
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on", x===b));
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on", t.id==="tab-"+b.dataset.tab));
+  window.scrollTo({top:0});
+}));
+</script>
+</body>
+</html>
