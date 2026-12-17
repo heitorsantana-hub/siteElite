@@ -107,15 +107,16 @@ svg.chart .v{fill:var(--ink);font-size:10px;font-weight:600}
 .mxbar i{display:block;height:100%;border-radius:999px}
 .mxval{text-align:right;white-space:nowrap}.mxval b{display:block}
 @media (max-width:560px){.mxrow{grid-template-columns:1fr;gap:6px}.mxval{text-align:left}}
-.emp-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.7fr);gap:14px;align-items:start}
+.emp-grid{display:grid;grid-template-columns:minmax(380px,1fr) minmax(0,1.6fr);gap:14px;align-items:start}
 .emp-tbl td:nth-child(5),.emp-tbl td:nth-child(6),.emp-tbl th:nth-child(5),.emp-tbl th:nth-child(6){white-space:nowrap}
 .emp-tbl table{font-size:12px}
-.emp-grid>div:first-child{min-width:0;overflow:hidden}
+@media (max-width:1000px){.emp-tbl table{min-width:520px}}
+.emp-grid>div:first-child{min-width:0;overflow:visible}
 .emp-grid .pie-legend,.emp-grid svg{max-width:100%}
 .emp-tbl{overflow-x:auto}
 .emp-tbl table{width:100%;min-width:0}
 .emp-tbl td:nth-child(2),.emp-tbl td:nth-child(3){white-space:normal}
-@media (max-width:760px){.emp-grid{grid-template-columns:1fr}}
+@media (max-width:1000px){.emp-grid{grid-template-columns:minmax(0,1fr)}.emp-grid>div:first-child{overflow:visible}}
 </style>
 </head>
 <body>
