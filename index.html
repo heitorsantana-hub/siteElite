@@ -107,6 +107,15 @@ svg.chart .v{fill:var(--ink);font-size:10px;font-weight:600}
 .mxbar i{display:block;height:100%;border-radius:999px}
 .mxval{text-align:right;white-space:nowrap}.mxval b{display:block}
 @media (max-width:560px){.mxrow{grid-template-columns:1fr;gap:6px}.mxval{text-align:left}}
+.emp-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.7fr);gap:14px;align-items:start}
+.emp-tbl td:nth-child(5),.emp-tbl td:nth-child(6),.emp-tbl th:nth-child(5),.emp-tbl th:nth-child(6){white-space:nowrap}
+.emp-tbl table{font-size:12px}
+.emp-grid>div:first-child{min-width:0;overflow:hidden}
+.emp-grid .pie-legend,.emp-grid svg{max-width:100%}
+.emp-tbl{overflow-x:auto}
+.emp-tbl table{width:100%;min-width:0}
+.emp-tbl td:nth-child(2),.emp-tbl td:nth-child(3){white-space:normal}
+@media (max-width:760px){.emp-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -408,7 +417,8 @@ $("#tblClientes tbody").addEventListener("click",e=>{
 /* ---------- ranking da empresa ---------- */
 const EMP = MATRIX.map(r=>({name:r.name, city:r.city, total:Object.values(r.vals).reduce((s,x)=>s+x,0), n:Object.keys(r.vals).filter(k=>r.vals[k]).length})).filter(r=>r.total>0).sort((a,b)=>b.total-a.total);
 const EMPT = EMP.reduce((s,r)=>s+r.total,0);
-const EMP_HTML = `<div class="card"><h2>Ranking da empresa</h2><p class="lead">Clientes que mais compraram da Elite Bahia, somando todas as indústrias.</p><div class="wrap"><table><thead><tr><th>#</th><th>Cliente</th><th>Cidade</th><th>Indústrias</th><th>Total</th><th>% da empresa</th></tr></thead><tbody>${EMP.map((r,k)=>`<tr><td>${k+1}º</td><td>${esc(r.name)}</td><td>${esc(r.city||"—")}</td><td>${r.n}</td><td>${brl(r.total)}</td><td>${pct(EMPT?r.total/EMPT:null)}</td></tr>`).join("")}</tbody></table></div></div><h2 class="sec">Ranking por indústria</h2>`;
+const EMP_TOP10 = EMP.slice(0,10).map((r,k)=>({label:r.name, value:r.total, color:PALX[k%PALX.length]}));
+const EMP_HTML = `<div class="card"><h2>Ranking da empresa</h2><p class="lead">Clientes que mais compraram da Elite Bahia, somando todas as indústrias. Gráfico com os 10 primeiros.</p><div class="emp-grid"><div><p class="lead">Top 10 clientes</p>${pieSVG(EMP_TOP10, brl)}</div><div class="wrap emp-tbl"><table><thead><tr><th>#</th><th>Cliente</th><th>Cidade</th><th>Indústrias</th><th>Total</th><th>% da empresa</th></tr></thead><tbody>${EMP.map((r,k)=>`<tr><td>${k+1}º</td><td>${esc(r.name)}</td><td>${esc(r.city||"—")}</td><td>${r.n}</td><td>${brl(r.total)}</td><td>${pct(EMPT?r.total/EMPT:null)}</td></tr>`).join("")}</tbody></table></div></div></div><h2 class="sec">Ranking por indústria</h2>`;
 
 /* ---------- ranking por indústria ---------- */
 $("#rankBox").innerHTML = EMP_HTML + G.map((g,i)=>{
