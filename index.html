@@ -123,6 +123,16 @@ svg.chart .v{fill:var(--ink);font-size:10px;font-weight:600}
 .lg span{overflow-wrap:anywhere}
 .lg b{white-space:nowrap}
 .lg em{font-style:normal;color:var(--muted,#64748b);white-space:nowrap}
+.cli td.num,.cli th.num{text-align:right;white-space:nowrap}
+.cli td,.cli th{padding:6px 8px;font-size:12px;text-align:left}
+.cli td.num,.cli th.num{text-align:right}
+.cli{width:100%;table-layout:auto}
+.cli td,.cli th{padding:5px 6px}
+.cli img.logo{height:22px!important;max-width:64px!important;width:auto}
+.cli td:nth-child(2){white-space:normal}
+.cli td.num{font-size:11px}
+.cli td,.cli th{padding:4px 5px!important}
+.cli td:nth-child(3){white-space:normal;max-width:90px;font-size:10px}
 </style>
 </head>
 <body>
@@ -441,10 +451,17 @@ function topPie(items){
   const legend = items.map(it=>`<div class="lg"><i style="background:${it.color}"></i><span>${esc(it.label)}</span><b>${brl(it.value)}</b><em>${pct(it.value/tot)}</em></div>`).join("");
   return `<svg viewBox="0 0 200 200" style="width:100%;max-width:240px;height:auto;display:block;margin:0 auto">${paths}</svg><div class="lgbox">${legend}</div>`;
 }
-const EMP_HTML = `<div class="card"><h2>Ranking da empresa</h2><p class="lead">Clientes que mais compraram da Elite Bahia, somando todas as indústrias. Gráfico com os 10 primeiros.</p><div class="emp-grid"><div><p class="lead">Top 10 clientes</p>${topPie(EMP_TOP10)}</div><div class="wrap emp-tbl"><table><thead><tr><th>#</th><th>Cliente</th><th>Cidade</th><th>Indústrias</th><th>Total</th><th>% da empresa</th></tr></thead><tbody>${EMP.map((r,k)=>`<tr><td>${k+1}º</td><td>${esc(r.name)}</td><td>${esc(r.city||"—")}</td><td>${r.n}</td><td>${brl(r.total)}</td><td>${pct(EMPT?r.total/EMPT:null)}</td></tr>`).join("")}</tbody></table></div></div></div><h2 class="sec">Ranking por indústria</h2>`;
+const EMP_HTML = `<div class="card"><h2>Ranking da empresa</h2><p class="lead">Clientes que mais compraram da Elite Bahia, somando todas as indústrias. Gráfico com os 10 primeiros.</p><div class="emp-grid"><div><p class="lead">Top 10 clientes</p>${topPie(EMP_TOP10)}</div><div class="wrap emp-tbl"><table><thead><tr><th>#</th><th>Cliente</th><th>Cidade</th><th>Indústrias</th><th>Total</th><th>% da empresa</th></tr></thead><tbody>${EMP.map((r,k)=>`<tr><td>${k+1}º</td><td>${esc(r.name)}</td><td>${esc(r.city||"—")}</td><td>${r.n}</td><td>${brl(r.total)}</td><td>${pct(EMPT?r.total/EMPT:null)}</td></tr>`).join("")}</tbody></table></div></div></div>`;
+
+/* ---------- compras por cliente e indústria ---------- */
+const CLI_ROWS = EMP.map((r,k)=>{
+  const cells = G.map(g=>{ const v = r.name && MATRIX.find(m=>m.name===r.name) ? (MATRIX.find(m=>m.name===r.name).vals[g.name]||0) : 0; return `<td class="num">${v?brl(v):"—"}</td>`; }).join("");
+  return `<tr data-nm="${esc(r.name.toLowerCase())}"><td>${k+1}º</td><td>${esc(r.name)}</td><td>${esc(r.city||"—")}</td>${cells}<td class="num"><b>${brl(r.total)}</b></td></tr>`;
+}).join("");
+const CLI_HTML = `<div class="card"><h2>Quanto cada cliente comprou de cada indústria</h2><p class="lead">Valores realizados, conforme declarados na planilha. Clientes em ordem do maior para o menor total.</p><input id="buscaRk" type="search" placeholder="Buscar cliente" style="width:100%;max-width:320px;margin:0 0 10px"><div class="wrap"><table class="cli"><thead><tr><th>#</th><th>Cliente</th><th>Cidade</th>${G.map(g=>`<th class="num">${nm(g.name)}</th>`).join("")}<th class="num">Total</th></tr></thead><tbody id="tbRk">${CLI_ROWS}</tbody></table></div></div>`;
 
 /* ---------- ranking por indústria ---------- */
-$("#rankBox").innerHTML = EMP_HTML + G.map((g,i)=>{
+$("#rankBox").innerHTML = EMP_HTML + CLI_HTML + `<h2 class="sec">Ranking por indústria</h2>` + G.map((g,i)=>{
   const cs = CL.filter(c=>c.group===g.name && c.decl_real).sort((a,b)=>b.decl_real-a.decl_real);
   if (!cs.length) return "";
   const col = gcol(g.name,i);
@@ -455,6 +472,8 @@ $("#rankBox").innerHTML = EMP_HTML + G.map((g,i)=>{
     <div class="grid2" style="margin-bottom:10px"><div><p class="lead">Todos os clientes da indústria</p>${pieSVG(pieItems, brl)}</div>
     <div class="wrap"><table><thead><tr><th>#</th><th>Cliente</th><th>Cidade</th><th>Total</th><th>% da indústria</th></tr></thead><tbody>${rows}</tbody></table></div></div></div>`;
 }).join("");
+
+$("#buscaRk").addEventListener("input", e=>{ const q=e.target.value.trim().toLowerCase(); document.querySelectorAll("#tbRk tr").forEach(tr=>{ tr.style.display = (!q || tr.dataset.nm.includes(q)) ? "" : "none"; }); });
 
 /* ---------- clientes por indústria ---------- */
 $("#cCliInd").innerHTML = pieSVG(G.map((g,gi)=>({label:g.name, value:CL.filter(c=>c.group===g.name).length, color:gcol(g.name,gi)})), v=>v+(v===1?" cliente":" clientes"));
